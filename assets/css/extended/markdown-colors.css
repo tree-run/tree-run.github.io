@@ -1,0 +1,216 @@
+/* =========================================================
+   PaperMod Markdown - Blue Topaz 风格样式
+   文件位置：assets/css/extended/markdown-colors.css
+   ========================================================= */
+
+/* ---------- 亮色主题 (Light Mode) ---------- */
+
+/* 加粗 - Blue Topaz 亮色模式取色 */
+.post-content strong {
+  color: #00aaaa;
+  font-weight: 700;
+}
+
+/* 斜体 - Blue Topaz 亮色模式取色 */
+.post-content em {
+  color: #aaaa00;
+  font-style: italic;
+}
+
+/* 加粗 + 斜体嵌套 - Blue Topaz 使用的粉色强调 */
+.post-content strong em,
+.post-content em strong {
+  color: #ffc4f0;
+  font-weight: 700;
+  font-style: italic;
+}
+
+/* 行内代码：围绕“蓝宝石”基调 */
+.post-content :not(pre) > code {
+  color: #2c7a7b;
+  background-color: #e6fffa;
+  padding: 0.2em 0.4em;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+
+/* 链接 - 亮色模式下的蓝色调 */
+.post-content a {
+  color: #3182ce;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+
+.post-content a:hover {
+  color: #2b6cb0;
+  text-decoration: underline;
+}
+
+/* 引用块 - 浅蓝背景与左边框 */
+.post-content blockquote {
+  border-left: 4px solid #63b3ed;
+  background-color: #ebf8ff;
+  padding: 1rem 1.5rem;
+  margin: 1.5rem 0;
+  color: #2d3748;
+  border-radius: 0 4px 4px 0;
+}
+
+/* 删除线 */
+.post-content del {
+  color: #718096;
+  text-decoration: line-through;
+}
+
+/* 水平分割线 */
+.post-content hr {
+  border: 0;
+  border-top: 1px solid #cbd5e0;
+  margin: 2rem 0;
+}
+
+/* 列表标记 - 使用主题蓝色 */
+.post-content ul > li::marker,
+.post-content ol > li::marker {
+  color: #4299e1;
+}
+
+/* 表格 - 清爽的蓝色系 */
+.post-content table {
+  border-collapse: collapse;
+}
+
+.post-content table th {
+  background-color: #bee3f8;
+  color: #1a365d;
+}
+
+.post-content table th,
+.post-content table td {
+  border: 1px solid #a0aec0;
+}
+
+
+/* ---------- 暗色主题 (Dark Mode) ---------- */
+/* Blue Topaz 暗色模式常使用更鲜明、甚至彩虹色的强调 */
+
+[data-theme="dark"] .post-content strong {
+  color: #a4f0ff;
+}
+
+[data-theme="dark"] .post-content em {
+  color: #fff0c4;
+}
+
+[data-theme="dark"] .post-content strong em,
+[data-theme="dark"] .post-content em strong {
+  color: #ffc4f0;
+}
+
+[data-theme="dark"] .post-content :not(pre) > code {
+  color: #81e6d9;
+  background-color: #2d3748;
+}
+
+[data-theme="dark"] .post-content a {
+  color: #63b3ed;
+}
+
+[data-theme="dark"] .post-content a:hover {
+  color: #90cdf4;
+}
+
+[data-theme="dark"] .post-content blockquote {
+  background-color: #2d3748;
+  border-left-color: #63b3ed;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .post-content del {
+  color: #a0aec0;
+}
+
+[data-theme="dark"] .post-content hr {
+  border-top-color: #4a5568;
+}
+
+[data-theme="dark"] .post-content ul > li::marker,
+[data-theme="dark"] .post-content ol > li::marker {
+  color: #f6ad55; /* 暗色下使用对比更强的橙色，更贴近“彩虹”感 */
+}
+
+[data-theme="dark"] .post-content table th {
+  background-color: #2d3748;
+  color: #e2e8f0;
+}
+
+[data-theme="dark"] .post-content table th,
+[data-theme="dark"] .post-content table td {
+  border-color: #4a5568;
+}
+
+
+/* =========================================================
+   标题颜色 - Blue Topaz 风格
+   ========================================================= */
+
+/* --- 亮色主题：文章主标题 --- */
+.post-title {
+  color: #3a76c5; /* 使用 Blue Topaz 风格的蓝色 */
+}
+
+/* --- 亮色主题：正文内 Markdown 标题 H1-H6 --- */
+.post-content h1 {
+  color: #3a76c5; /* 深蓝 */
+}
+
+.post-content h2 {
+  color: #0ea72d; /* 绿色，与 H1 形成对比 */
+}
+
+.post-content h3 {
+  color: #0da5ad; /* 青色 */
+}
+
+.post-content h4 {
+  color: #d17b0f; /* 橙色，用于更低层级 */
+}
+
+.post-content h5 {
+  color: #9b59b6; /* 紫色 */
+}
+
+.post-content h6 {
+  color: #7f8c8d; /* 灰色，最末级标题 */
+}
+
+
+/* --- 暗色主题：文章主标题 --- */
+[data-theme="dark"] .post-title {
+  color: #63b3ed; /* 暗色下使用更亮的蓝色，保证可读性 */
+}
+
+/* --- 暗色主题：正文内 Markdown 标题 H1-H6 --- */
+[data-theme="dark"] .post-content h1 {
+  color: #63b3ed;
+}
+
+[data-theme="dark"] .post-content h2 {
+  color: #68d391; /* 更亮的绿色 */
+}
+
+[data-theme="dark"] .post-content h3 {
+  color: #4fd1c5; /* 更亮的青色 */
+}
+
+[data-theme="dark"] .post-content h4 {
+  color: #f6ad55;
+}
+
+[data-theme="dark"] .post-content h5 {
+  color: #b794f4;
+}
+
+[data-theme="dark"] .post-content h6 {
+  color: #a0aec0;
+}

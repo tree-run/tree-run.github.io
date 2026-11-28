@@ -1,0 +1,43 @@
+/* 亮色模式代码块背景：使用 github 样式的背景色 */
+:root {
+  --code-block-bg: #f7f7f7;
+  --hljs-bg: #f7f7f7;
+}
+
+/* 暗色模式代码块背景：使用 dracula 样式的背景色 */
+[data-theme="dark"] {
+  --code-block-bg: #282a36;
+  --hljs-bg: #282a36;
+}
+
+
+/* =========================================================
+   修复亮色模式代码块文字过淡
+   ========================================================= */
+
+/* 1. 解除 PaperMod 对代码文字颜色的强制覆盖，让 Chroma token 颜色生效 */
+.post-content pre code {
+  color: unset !important;
+}
+
+/* 2. 覆盖 PaperMod 的代码块文字色变量（不同版本变量名可能不同，一并覆盖） */
+:root {
+  --code-block-bg: #f7f7f7;
+  --code-block-color: #1f2328;
+  --hljs-bg: #f7f7f7;
+}
+
+/* 3. 给 Chroma 容器一个保底的深色基础文字，防止继承到浅色 */
+html:not([data-theme="dark"]) .post-content .chroma {
+  color: #1f2328;
+}
+
+/* 4. 针对 github 样式中偏浅的注释，稍微加深一点，提升可读性 */
+html:not([data-theme="dark"]) .post-content .chroma .c,
+html:not([data-theme="dark"]) .post-content .chroma .c1,
+html:not([data-theme="dark"]) .post-content .chroma .cm,
+html:not([data-theme="dark"]) .post-content .chroma .cs,
+html:not([data-theme="dark"]) .post-content .chroma .cp,
+html:not([data-theme="dark"]) .post-content .chroma .cpf {
+  color: #4b5563; /* 比原来的 #57606a 略深，仍然柔和 */
+}
