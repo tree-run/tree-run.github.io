@@ -2,7 +2,7 @@
 date = '2026-11-21T21:13:05+08:00'
 draft = false
 title = 'ORW'
-tags = ["pwn", "rop", "orw", "栈溢出", "syscall"]
+tags = ["pwn", "rop", "ORW", "栈溢出", "syscall"]
 categories = ["CTF"]
 description = "ORW 是 Pwn 里经典的一类 syscall ROP 题型，在没有 system、/bin/sh 的情况下，直接通过 open-read-write 系统调用读取 flag 文件"
 +++
