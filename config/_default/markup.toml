@@ -1,0 +1,30 @@
+# -- Markup --
+
+# 解析器
+[goldmark]
+  [goldmark.parser]
+    wrapStandAloneImageWithinParagraph = false
+
+    [goldmark.parser.attribute]
+      # 开启 Goldmark 的块属性语法
+      block = true
+      
+
+  [goldmark.renderer]
+    # 允许 Markdown 里直接渲染原生 HTML
+    unsafe = true
+        
+  [goldmark.extensions]
+    [goldmark.extensions.passthrough]
+      enable = true
+      [goldmark.extensions.passthrough.delimiters]
+        block = [['\[', '\]'], ['$$', '$$']]
+        inline = [['\(', '\)']]
+
+[highlight]
+  noClasses = false
+
+[tableOfContents]
+  # 目录抓取范围
+  startLevel = 2
+  endLevel = 6

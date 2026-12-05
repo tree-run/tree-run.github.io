@@ -1,7 +1,7 @@
 baseURL = 'https://tree-run.github.io/'
 locale = 'zn-cn'
 title = 'TREE-RUN的个人博客'
-theme = "PaperMod"
+theme = "blowfish"
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 

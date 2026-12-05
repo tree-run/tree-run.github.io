@@ -1,8 +1,10 @@
 +++
 date = '{{ .Date }}'
-draft = true
+draft = false
 title = '{{ replace .File.ContentBaseName "-" " " | title }}'
 tags = []
 categories = []
-description = "写点什么吧......"
+summary = "写点什么吧......"
+series = [""]
+series_order = 
 +++

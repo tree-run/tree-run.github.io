@@ -1,0 +1,218 @@
+# -- Theme Options --
+
+# 主题内置的色彩方案，可选 blowfish, avocado, fire, ocean, forest, neon, terminal, congo，autumn，bloody，burufugu
+colorScheme = "marvel"               # github，marvel，noir，one-light，princess，slate
+defaultAppearance = "dark" 
+autoSwitchAppearance = true
+
+enableA11y = true                      # 无障碍切换按钮
+enableSearch = true                    # 导航栏出现搜索图标
+enableCodeCopy = true                  # 代码复制按钮
+enableStyledScrollbar = true           # 滚动条样式主题自定义
+enableStructuredBreadcrumbs = true     # SEO用的
+replyByEmail = false                   # 文章底部 “邮件回复” 入口
+
+mainSections = ["posts", "section2"]     # 主内容板块，主题会把这些 section 的文章放到首页列表、文章汇总
+robots = ""                              # 用来自定义 robots.txt 内容
+
+disableImageOptimization = false         # 取消图片优化总开关
+disableImageOptimizationMD = false       # 取消 Markdown 正文里插入图片的优化开关
+disableTextInHeader = true               # 头部 Hero 区域文字开关
+# backgroundImageWidth = 1200            # 背景图最大宽度限制，主题缩放背景图不会超过这个像素
+
+defaultBackgroundImage = "/img/landing-bg.jpg"                 # 全局默认背景图，如果文章没有单独指定背景图，就用这一张
+#defaultBackgroundImage = "/img/posts-hero1.jpg" 
+backgroundCanvas = true                             #把上面那张 defaultBackgroundImage 设置成全页固定背景（所有页面都铺满）
+# defaultFeaturedImage = "IMAGE.jpg"                 # 文章特色图（封面图）默认值。单篇文章没有写 featuredImage 时，自动使用这张
+# defaultSocialImage = "/android-chrome-512x512.png" # 社交分享默认图。分享链接到微信、Discord 等平台，没有单独文章封面时，就展示这张图
+hotlinkFeatureImage = false                          # 防盗链 / 外部引用封面图。false：不允许外部网站直接热链你的特色图（保护流量）
+
+thumbnailAspectRatio = "1.5"   # 缩略图比例，卡片封面统一比例，排版整齐 。 1.5就是 3:2。可以改成 1.777（16:9）或 1.0
+imagePosition = "50% 50%"      # 图片裁剪锚点，50% 50% = 居中裁剪。改成 0% 0% 就是从左上角开始裁
+
+highlightCurrentMenuArea = true         # 开启后，当前页面所属的导航菜单会高亮
+smartTOC = true                         # 智能目录：滚动文章时，目录里当前章节自动高亮
+smartTOCHideUnfocusedChildren = true    # 配合 `smartTOC`，只展开当前所在章节的子目录，其余折叠，目录更清爽
+
+fingerprintAlgorithm = "sha512"         # 资源指纹算法，可选 "sha512" (默认), "sha384", "sha256"
+
+# 给 Gitea / Forgejo 短代码默认地址。如果不用主题内置的仓库嵌入短代码，可以忽略
+giteaDefaultServer = "https://git.fsfe.org"
+forgejoDefaultServer = "https://codeberg.org"
+
+[languageRedirect]
+  # 多语言跳转
+  enabled = false 
+  storageKey = "blowfish_preferred_language"       # 浏览器本地存储里保存用户所选语言的键名
+  # fallbackLanguage = "" # Language to use when no browser language matches. Defaults to Hugo's default content language.
+  browserRedirectHomeOnly = true                   # 只在首页才按浏览器语言跳转，文章页不跳，防止乱跳转
+  storedLanguageRedirect = true                    # 如果用户手动选过语言，下次访问自动跳对应翻译页面
+[seo]
+metaDescriptionOrder = ["summary", "description", "site"]  # 控制页面 meta 描述的取值优先级，顺序代表兜底策略
+
+[header]
+  layout = "fixed-fill-blur"     # 可选: basic, fixed, fixed-fill, fixed-gradient, fixed-fill-blur, floating
+  mobileMenuStyle = "fullscreen" # 移动端菜单样式。可选: fullscreen全屏弹窗, dropdown下拉菜单
+
+[footer]
+  showMenu = true                #  页脚显示菜单链接
+  showCopyright = false          #  显示版权文字
+  showThemeAttribution = false   #  显示 “Powered by Blowfish” 主题署名
+  showAppearanceSwitcher = false #  页脚放亮暗切换按钮
+  showScrollToTop = true         #  显示回到顶部按钮
+
+[homepage]
+  layout = "landing"               # 可选: page, profile, hero, card, background, landing, custom
+  layoutSwitcher = false           # 开启后页面上可以交互式切换首页布局预览，只是调试用，正式博客一般不开
+  #homepageImage = "IMAGE.jpg"     # 给 hero / card 布局用的首页图片
+  showRecent = true                # 在首页展示最近更新文章列表
+  showRecentItems = 6              # 最近文章最多显示多少篇
+  showMoreLink = true              # 显示「查看更多」链接
+  showMoreLinkDest = "/posts/"     # “查看更多” 点击跳转的地址，默认跳 /posts/
+  cardView = true                 # 最近文章列表是否以卡片形式展示
+  cardViewScreenWidth = false      # 配合 cardView，用来控制卡片在什么屏幕宽度下切换卡片视图，一般保持 false
+  layoutBackgroundBlur = true     # 仅 layout = background 才生效：背景图是否高斯模糊
+  disableHeroImageFilter = false   # 仅 layout = hero 才生效：hero 头图默认会加一层遮罩滤镜；true 关闭滤镜
+
+[article]
+  showDate = true                  # 发布日期
+  showViews = false                # 阅读量统计
+  showLikes = false                # 点赞按钮
+  showDateOnlyInArticle = false    # 只在文章正文内显示日期
+  showDateUpdated = true           # 显示「最后更新时间」
+  showAuthor = true                # 展示作者名字
+  showAuthorBottom = true          # 作者信息放到文章底部，而不是头部
+  showHero =  true                 # 文章页面顶部展示featuredImage（特色图），做成头图区域。前提：文章要有 featuredImage（或者目录里放 feature 开头的图片）
+  heroStyle = "background"           # 头图样式，仅 showHero=true 生效，可选: basic, big, background, thumbAndBackground
+  layoutBackgroundBlur = true        # 背景图模糊，只对 heroStyle = background / thumbAndBackground 生效
+  layoutBackgroundBlurStyle = "fade" # 模糊样式：fade / classic，同样只有background头图模式生效，可选：fade, classic. 
+  layoutBackgroundHeaderSpace = true # background头图模式下，给导航栏留出空间
+  showBreadcrumbs = false            # 文章页面显示可见面包屑导航（给人看的路径）
+  showDraftLabel = true              # 草稿文章在预览时会打上【草稿】标签，防止误发
+  showEdit = false                   # “在 GitHub 编辑此页” 按钮
+  # editURL = "https://github.com/username/repo/" # 仓库地址，点击编辑按钮跳转过去
+  editAppendPath = true              # 自动拼接文章文件路径到编辑链接上
+  seriesOpened = true                # 文章属于系列（series）时，系列列表默认是否展开
+  showHeadingAnchors = true          # 鼠标悬浮标题（## ###）出现锚点链接，方便复制章节链接
+  showPagination = true              # 文章底部「上一篇 / 下一篇」翻页
+  invertPagination = true            # 翻转分页顺序
+  showReadingTime = true             # 预估阅读时长（基于字数）
+  showReadingProgress = true         # 页面顶部进度条，滚动阅读进度
+  showTableOfContents = true         # 文章目录 TOC
+  showRelatedContent = true          # 相关文章推荐
+  relatedContentLimit = 3            # 相关文章最多几条
+  showTaxonomies = true              # 总开关：是否展示分类 + 标签徽章
+  showCategories = true              # 显示分类
+  showTags = true                    # 显示标签
+  showCategoriesInSecondaryColor = true   # 分类徽章换另一套颜色，区分标签和分类
+  showAuthorsBadges = true           # 作者徽章
+  showWordCount = true               # 显示文章总字数
+  # 分享按钮列表
+  sharingLinks = [ "linkedin", "twitter", "bluesky", "mastodon", "reddit", "pinterest", "facebook", "email", "whatsapp", "telegram", "line"]
+  showZenMode = true                 # 专注阅读按钮：点击隐藏侧边、导航等干扰元素
+  externalLinkForceNewTab = true     # 外部链接默认新开标签页
+
+[list]
+  showHero = true            # 列表页顶部大图头图
+  featureImageHover = true   # 卡片封面鼠标悬浮缩放效果
+  heroStyle = "background"   # 控制头图样式、模糊 可选: basic, big, background, thumbAndBackground
+  layoutBackgroundBlur = true # only used when heroStyle equals background or thumbAndBackground
+  # layoutBackgroundBlurStyle = "fade" # valid options: fade, classic. Only used when heroStyle equals background
+  layoutBackgroundHeaderSpace = true # only used when heroStyle equals background
+  showBreadcrumbs = false       # 列表页面包屑导航
+  showSummary = true            # 列表展示文章摘要
+  showViews = false             # 浏览量，静态博客一般关
+  showLikes = false             # 点赞，静态博客一般关
+  showTableOfContents = true    # 列表页目录
+  showCards = false              # 开启卡片模式
+  orderByWeight = false         # 按 weight 权重排序；false按日期
+  groupByYear = true            # 列表按年份分组
+  cardView = false              # 列表用卡片视图
+  cardViewScreenWidth = false
+  constrainItemsWidth = false   # false 不限制列表内容宽度，更舒展
+
+[sitemap]
+  # 站点地图，给搜索引擎爬虫
+  excludedKinds = ["taxonomy", "term"]
+
+[taxonomy]
+# 标签 / 分类的汇总主页
+  showTermCount = true                   # 每个标签后面带上计数
+  showHero = true                        # 这个汇总页的头图
+  heroStyle = "background"               # valid options: basic, big, background, thumbAndBackground
+  layoutBackgroundBlur = true            # only used when heroStyle equals background or thumbAndBackground
+  layoutBackgroundBlurStyle = "fade"   # valid options: fade, classic. Only used when heroStyle equals background
+  layoutBackgroundHeaderSpace = true     # only used when heroStyle equals background
+  showBreadcrumbs = false
+  showViews = false
+  showLikes = false
+  showTableOfContents = true
+  cardView = true
+
+[term]
+# 单个标签 / 单个分类页面
+  showHero = true
+  heroStyle = "background"              # valid options: basic, big, background, thumbAndBackground
+  layoutBackgroundBlur = true           # only used when heroStyle equals background or thumbAndBackground
+  layoutBackgroundBlurStyle = "fade"    # valid options: fade, classic. Only used when heroStyle equals background
+  layoutBackgroundHeaderSpace = true    # only used when heroStyle equals background
+  showBreadcrumbs = false
+  showViews = false
+  showLikes = false
+  showTableOfContents = true
+  groupByYear = false
+  cardView = true
+  cardViewScreenWidth = false
+
+[firebase]
+  # apiKey = "XXXXXX"
+  # authDomain = "XXXXXX"
+  # projectId = "XXXXXX"
+  # storageBucket = "XXXXXX"
+  # messagingSenderId = "XXXXXX"
+  # appId = "XXXXXX"
+  # measurementId = "XXXXXX"
+
+[fathomAnalytics]
+  # site = "ABC12345"
+  # domain = "llama.yoursite.com"
+
+[umamiAnalytics]
+  # websiteid = "ABC12345"
+  # domain = "llama.yoursite.com"
+  # dataDomains = "yoursite.com,yoursite2.com"
+  # scriptName = ""
+  # enableTrackEvent = true
+  # integrity = "sha384-YOUR_HASH"
+
+[selineAnalytics]
+  # token = "XXXXXX"
+  # enableTrackEvent = true
+
+[buymeacoffee]
+  # identifier = ""
+  # globalWidget = true
+  # globalWidgetMessage = "Hello"
+  # globalWidgetColor = "#FFDD00"
+  # globalWidgetPosition = "right"
+
+[kofi]
+  # identifier = ""
+  # globalWidget = true
+  # globalWidgetText = "Support me"
+  # globalWidgetBackgroundColor = "#00B9FE"
+  # globalWidgetTextColor = "#FFFFFF"
+
+[verification]
+  # google = ""
+  # bing = ""
+  # pinterest = ""
+  # yandex = ""
+  # fediverse = ""
+
+[rssnext]
+  # feedId = ""
+  # userId = ""
+
+[advertisement]
+  # adsense = ""
