@@ -1,5 +1,5 @@
 +++
-title = "「 (๑•̀ㅂ•́)و✧ 欢迎来到赛博空间，请随意翻阅战斗记录~ 」" 
+title = "「 (๑•̀ㅂ•́)و✧ 欢迎来到赛博空间，战斗记录已就位 ~ 」" 
 groupByYear = true
 showHero = true
 heroStyle = "background"
