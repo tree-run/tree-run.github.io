@@ -42,9 +42,9 @@ int func()
 }
 ```
 
-给了一次读入的机会，明显存在栈溢出
-由于没给后门，考虑ret2libc
-所以思路就是先泄露puts的got表地址，计算libc基址，然后回到func二次读入system("/bin/sh")
+给了一次读入的机会，明显存在`栈溢出`
+由于没给后门，考虑`ret2libc`
+所以思路就是先泄露puts的got表地址，计算`libc基址`，然后回到`func`二次读入`system("/bin/sh")`
 
 ### EXP
 
@@ -83,7 +83,7 @@ io.interactive()
 
 ### 基本信息
 
-开了PIE保护
+开了`PIE`保护
 
 ```python
 Arch:       amd64-64-little
@@ -107,7 +107,7 @@ __int64 init()
 }
 ```
 
-这里随机数种子设为1
+这里随机数种子设为`1`
 
 ```c
 int __fastcall main(int argc, const char **argv, const char **envp)
@@ -128,7 +128,7 @@ int __fastcall main(int argc, const char **argv, const char **envp)
 }
 ```
 
-先看vuln，这里会给出栈的地址，同时给了溢出的机会
+先看`vuln`，这里会给出栈的地址，同时给了溢出的机会
 
 ```c
 ssize_t vuln()
@@ -140,8 +140,8 @@ ssize_t vuln()
 }
 ```
 
-这个gate函数是进入vuln的前提，一个随机数的生成逻辑，范围在0~999之间
-猜对了就可以进入vuln利用栈溢出漏洞
+这个`gate`函数是进入`vuln`的前提，一个随机数的生成逻辑，范围在0~999之间
+猜对了就可以进入`vuln`利用栈溢出漏洞
 
 ```c
 _BOOL8 gate()
@@ -160,7 +160,7 @@ _BOOL8 gate()
 }
 ```
 
-所以大体思路是，先过随机数的判断进入vuln，然后利用给的buf地址，以buf为起点，布置shellcode，到rbp最多只能写0x20个字节，然后覆盖旧rbp，再覆盖返回地址为shellcode起始地址就可以get shell了
+所以大体思路是，先过随机数的判断进入`vuln`，然后利用给的`buf`地址，以`buf`为起点，布置`shellcode`，到`rbp`最多只能写`0x20`个字节，然后覆盖`旧rbp`，再覆盖返回地址为`shellcode`起始地址就可以`get shell`了
 
 ### EXP
 
@@ -209,8 +209,8 @@ io.interactive()
 ### 基本信息
 
 题目分为两阶段
-第一阶段是50道计算题，正则捕获加循环就能解决
-第二阶段是连续预测10个随机数，随机数种子设为0，范围在0~999999
+第一阶段是`50道`计算题，正则捕获加循环就能解决
+第二阶段是连续预测`10个`随机数，随机数种子设为0，范围在0~999999
 
 ```c
 int stage2()
@@ -326,7 +326,7 @@ int __fastcall main(int argc, const char **argv, const char **envp)
 }
 ```
 
-init里面给了puts的地址，可以用来算libc基址
+`init`里面给了`puts`的地址，可以用来算`libc基址`
 
 ```c
 int init()
@@ -337,7 +337,7 @@ int init()
 }
 ```
 
-gate里面读一行, 求和 %256 要为 0，我们直接发空行即可
+`gate`里面读一行, 求和 `%256` 要为 0，我们直接发空行即可
 
 ```c
 _BOOL8 gate()
@@ -358,7 +358,7 @@ _BOOL8 gate()
 }
 ```
 
-接下来需要我们输入0/1/2，放到v4[0],然后往v4[v4[0] + 1]再读入一个字节，并且要求转为长整型整数，很显然ROP链无法构造，考虑one_gadget打法
+接下来需要我们输入`0/1/2`，放到`v4[0]`,然后往`v4[v4[0] + 1]`再读入一个字节，并且要求转为长整型整数，很显然`ROP链`无法构造，考虑`one_gadget`打法
 
 ```c
 0xe3b01 execve("/bin/sh", r15, rdx)
@@ -382,7 +382,7 @@ constraints:
   [rsp+0x38] == NULL || (s32)[[rsp+0x38]+0x4] <= 0x0
 ```
 
-我们看一下`__isoc99_scanf("%ld", &v4[v4[0] + 1]);__asm { retn }`部分的汇编，retn时已经将r15和r12自身异或置为0，所以第一个就恰好符合要求
+我们看一下`__isoc99_scanf("%ld", &v4[v4[0] + 1]);__asm { retn }`部分的汇编，`retn`时已经将`r15`和`r12`自身异或置为`0`，所以第一个就恰好符合要求
 ```c
 .text:000000000040136B loc_40136B:                             ; CODE XREF: main+87↑j
 .text:000000000040136B                 mov     rdx, [rbp+var_38]
@@ -456,8 +456,8 @@ IBT:        Enabled
 Stripped:   No
 ```
 
-vuln里面利用一次格式化字符串漏洞把canary，pie和libc基址全部泄露，利用gdb动调注意好偏移即可
-第二阶段利用gets的栈溢出漏洞直接ROP链打穿
+`vuln`里面利用一次格式化字符串漏洞把`canary`，`pie`和`libc基址`全部泄露，利用gdb动调注意好偏移即可
+第二阶段利用`gets`的栈溢出漏洞直接ROP链打穿
 
 ```c
 unsigned __int64 vuln()
@@ -578,13 +578,13 @@ int __fastcall __noreturn main(int argc, const char **argv, const char **envp)
 }
 ```
 
-这里在堆上分配了0x20的内存（实际上时0x30），返回指针note，这块空间写的是字符串"hello"
-程序给了我们7次循环交互，每个循环有两钟选择：
+这里在堆上分配了`0x20`的内存（实际上时`0x30`），返回`指针note`，这块空间写的是`字符串"hello"`
+程序给了我们`7次`循环交互，每个循环有两钟选择：
 
-- 选择非1就是普通的格式化字符串漏洞，用来泄露信息与改写（偏移是10）；
-- 选择1会比较栈上变量check与printf的地址，如果相等就进入gift
+- 选择`非1`就是普通的格式化字符串漏洞，用来泄露信息与改写（偏移是`10`）；
+- 选择`1`会比较栈上变量`check`与`printf`的地址，如果相等就进入`gift`
 
-printf_plt() 实际上是个返回 printf@plt 地址的函数（PIE+0x1180）。 只要用格式化字符串把 printf@plt 的地址写到 check，再选 1 就能进入 gift()
+`printf_plt() `实际上是个返回 `printf@plt `地址的函数（`PIE+0x1180`）。 只要用格式化字符串把 `printf@plt` 的地址写到 `check`，再选 `1` 就能进入 `gift()`
 
 ```c
 void __cdecl gift()
@@ -607,10 +607,10 @@ void __cdecl gift()
 }
 ```
 
-gift里面打开flag文件往缓冲区flag数组里面读入128个字节，然后全部清零，退出
-栈上的 flag 数组确实被清空了，但 flag 不只在栈上。fgets 是标准 IO 函数，它在把数据拷贝到 flag 数组之前，会先读进 FILE 结构体的堆缓冲区。第二个 memset 只清了栈上的那份副本
+`gift`里面打开`flag文件`往`缓冲区flag数组`里面读入`128个字节`，然后全部`清零`，退出
+栈上的 `flag` 数组确实被清空了，但 `flag` 不只在栈上。`fgets` 是`标准 IO 函数`，它在把数据拷贝到 `flag 数组`之前，会先读进 `FILE 结构体`的`堆缓冲区`。第二个 `memset` 只清了栈上的那份`副本`
 
-fgets 实际的数据流
+`fgets` 实际的数据流
 
 ```txt
 ./flag 文件
@@ -631,9 +631,9 @@ fgets(flag, 128, gfp);          // 文件 -> FILE堆缓冲区 -> 栈数组
 memset(flag, 0, 0x80);          // 只清栈数组，堆缓冲区原封不动
 ```
 
-fgets 不是 read，它不会直接从 fd 读到栈数组；即使第一次读，glibc 也会先 read() 到 _IO_buf_base 指向的堆内存，再从那里 copy 到 flag
+`fgets` 不是 read，它不会直接从 fd 读到栈数组；即使第一次读，`glibc` 也会先 read() 到 `_IO_buf_base` 指向的堆内存，再从那里 copy 到 flag
 
-至于为什么为什么 gfp 会有缓冲，在setup() 里：
+至于为什么为什么 gfp 会有缓冲，在`setup()` 里：
 
 ```c
 setvbuf(stdin,  NULL, 2, 0);   // _IONBF，无缓冲
@@ -641,7 +641,7 @@ setvbuf(stdout, NULL, 2, 0);
 setvbuf(stderr, NULL, 2, 0);
 ```
 
-只对 stdin/stdout/stderr 设了无缓冲，gfp = fopen("./flag", "r") 是新的 FILE，仍然是默认的全缓冲，所以有 0x1000 的堆缓冲区。这也是题目“IO 缓存的小把戏”的来源：如果 gfp 也是 _IONBF，fgets 才会直接读进栈数组，这个 leak 就不成立了
+只对 `stdin/stdout/stderr` 设了`无缓冲`，`gfp = fopen("./flag", "r")` 是新的 `FILE`，仍然是默认的`全缓冲`，所以有 `0x1000` 的堆缓冲区。这也是题目“IO 缓存的小把戏”的来源：如果 gfp 也是 `_IONBF`，`fgets` 才会直接读进栈数组，这个 `leak` 就不成立了
 
 堆布局是：
 
@@ -651,7 +651,7 @@ FILE 结构体       heap+0x030
 FILE 缓冲区       heap+0x210   ← flag 在这里
 ```
 
-fgets 之后 flag 留在 note+0x210，所以最后一步不是读 note（那里是 "hello"），而是：
+`fgets` 之后 flag 留在 `note+0x210`，所以最后一步不是读 `note`（那里是 "hello"），而是：
 
 ```python
 pl2 = b'%26$s'.ljust(0x80, b'A') + p64(note + 0x210)
@@ -673,11 +673,11 @@ pl2 = b'%26$s'.ljust(0x80, b'A') + p64(note + 0x210)
 
 ### 思路
 
-1. 选 2，发 %2$p|%7$p|%49$p： 得到 fmtbuf、note、PIE 基址
-2. 选 2，构造格式化字符串把 PIE+0x1180 按 8 个字节写到 fmtbuf-8(这个位置是check)
-3. 选 1：check 命中，gift() 把 flag 读进堆上的 stdio 缓冲区
-4. 选 2，发 %26$s + 填充 + p64(note+0x210)，把 flag 打印出来
-一共用 4 次机会（共 7 次）
+1. 选 2，发 `%2$p|%7$p|%49$p`： 得到 `fmtbuf、note、PIE 基址`
+2. 选 2，构造格式化字符串把 `PIE+0x1180` 按 `8` 个字节写到 `fmtbuf-8`(这个位置是`check`)
+3. 选 1：`check` 命中，`gift()` 把 `flag` 读进堆上的 `stdio` 缓冲区
+4. 选 2，发 `%26$s + 填充 + p64(note+0x210)`，把 `flag` 打印出来
+一共用 `4` 次机会（共 `7` 次）
 
 ### EXP
 
@@ -729,7 +729,7 @@ io.interactive()
 
 这里对脚本做出一些补充
 
-1. %26$s 里的 26
+1. `%26$s` 里的 26
 参数编号规则
 printf(fmtbuf) 调用时：
 
@@ -746,7 +746,7 @@ r9 = %5$p
 [rsp+0x20] = %10$p
 ```
 
-而反汇编里 printf 调用点 rsp = rbp-0x130，fmtbuf = rbp-0x110，所以：
+而反汇编里 `printf` 调用点 `rsp = rbp-0x130`，`fmtbuf = rbp-0x110`，所以：
 
 `fmtbuf = rsp + 0x20 = 第 10 个参数`
 
@@ -754,7 +754,7 @@ r9 = %5$p
 
 `第 N 个参数 = fmtbuf + 8 * (N - 10)`
 
-把指针放到 fmtbuf+0x80
+把指针放到 `fmtbuf+0x80`
 payload 结构是：
 
 ```python
@@ -764,13 +764,13 @@ p64(note+0x210) 从 fmtbuf+0x80 开始，于是它的参数号：
 
 `N = 10 + 0x80 / 8 = 10 + 16 = 26`
 
-所以用 %26$s，printf 就会把 fmtbuf+0x80 处的 8 字节当作指针，去读 note+0x210。
+所以用 `%26$s`，`printf` 就会把 `fmtbuf+0x80` 处的 `8` 字节当作指针，去读 `note+0x210`。
 
-> 为什么是 0x80：只要 8 字节对齐、并且放在格式串文本之后就行。放 0x88 就是 %27$s，放 0x90 就是 %28$s。选 0x80 是因为 "%26$s" 只有 5 字节，前面留 128 字节足够放格式串和填充，同时整个 payload 不超过 read_n 的 0x100。
-> 不能放在 fmtbuf+0：那样地址字节里的 \x00 会让 printf 在解析到 %26$s 之前就停住。
+> 为什么是 `0x80`：只要 `8` 字节对齐、并且放在格式串文本之后就行。放 `0x88` 就是 `%27$s`，放 `0x90` 就是 `%28$s`。选 `0x80` 是因为 `%26$s` 只有 `5` 字节，前面留 `128` 字节足够放格式串和填充，同时整个 payload 不超过 `read_n` 的 `0x100`
+> 不能放在 `fmtbuf+0`：那样地址字节里的 `\x00` 会让 `printf` 在解析到 `%26$s` 之前就停住
 
-2. 为什么是 note + 0x210
-note = malloc(0x20) 是程序里第一次堆分配，后面 gift() 里 fopen 和第一次 fgets 会依次在它后面分配。gdb 里直接看堆：
+2. 为什么是 `note + 0x210`
+`note` = `malloc(0x20)` 是程序里第一次堆分配，后面 `gift()` 里 `fopen` 和第一次 `fgets` 会依次在它后面分配。gdb 里直接看堆：
 
 ```c
 p/x (char*)note
@@ -784,7 +784,7 @@ p/x (char*)note + 0x210
 # 0x555555559220      ← 完全一致
 ```
 
-对应的 chunk 布局：
+对应的 `chunk` 布局：
 
 ```c
 0x...9000:  size 0x31                  ← note chunk 头，chunk 大小 0x30
@@ -795,7 +795,7 @@ p/x (char*)note + 0x210
 0x...9220:  "FLAG{...}\n"              ← gfp->_IO_buf_base，即 note+0x210
 ```
 
-从 note（数据起点）开始加法：
+从 `note`（数据起点）开始加法：
 
 ```txt
 note 数据区剩下的 0x20 字节
@@ -806,9 +806,9 @@ note 数据区剩下的 0x20 字节
 
 逐项解释：
 
-- note 的 chunk 总大小是 0x30：0x10 头 + 0x20 数据，所以下一个 chunk 头在 note+0x20。
-- fopen 的 FILE 大小 sizeof(struct _IO_FILE_plus) 约 0x1d8，malloc 后 chunk 大小 0x1e0，所以下一个 chunk 头在 note+0x20+0x1e0 = note+0x200。
-- fgets 第一次读会触发 _IO_doallocbuf，按文件的 st_blksize（普通文件是 4096）malloc(0x1000)，chunk 头在 note+0x200，数据在 note+0x210
+- `note` 的 `chunk` 总大小是 `0x30`：`0x10 头 + 0x20` 数据，所以下一个 `chunk` 头在 `note+0x20`。
+- `fopen` 的 `FILE` 大小 `sizeof(struct _IO_FILE_plus)` 约 `0x1d8``，malloc` 后 `chunk` 大小 `0x1e0`，所以下一个 `chunk` 头在 `note+0x20+0x1e0 = note+0x200`
+- `fgets` 第一次读会触发 `_IO_doallocbuf`，按文件的 `st_blksize`（普通文件是 4096）`malloc(0x1000)``，chunk` 头在 `note+0x200`，数据在 n`ote+0x210`
 
 为什么这块里有 flag
 `fgets(flag, 128, gfp)` 的数据流是：
@@ -821,16 +821,16 @@ _IO_getline 从 buffer 拷到栈上的 flag[128]
 memset(栈上的 flag, 0, 0x80)          ← 只清栈
 ```
 
-所以 gfp->_IO_buf_base（note+0x210）里的内容从头到尾没被擦过，%s 从那里读就是 flag
+所以 `gfp->_IO_buf_base`（`note+0x210`）里的内容从头到尾没被擦过，`%s` 从那里读就是 `flag`
 
 ## 塔菲的漂流瓶
 
 ### 基本信息
 
-看下沙箱，execve和execveat加入了黑名单被ban了，考虑ORW
+看下沙箱，`execve和execveat`加入了黑名单被ban了，考虑`ORW`
 > 为什么不能直接 shellcode？
 .bss 没有执行权限（checksec：NX enabled，LOAD 段是 RW）
-泄漏 libc 后直接用 libc 的 open/read/write 做 ROP ORW（不用 shellcode）
+泄漏 `libc` 后直接用 `libc` 的 `open/read/write` 做 `ROP` `ORW`（不用 shellcode）
 
 ```c
  line  CODE  JT   JF      K
@@ -847,8 +847,8 @@ memset(栈上的 flag, 0, 0x80)          ← 只清栈
  0009: 0x06 0x00 0x00 0x00000000  return KILL
 ```
 
-给了两次读入的机会，第一次往bss上读入0x100个字节，可以用来构造ROP链
-第二次往缓冲区读入0x28个字节，除了覆盖rbp和返回地址，还多0x8个字节
+给了`两次`读入的机会，第一次往`bss`上读入`0x100个字节`，可以用来构造`ROP`链
+`第二次`往缓冲区读入 `0x28` 个字节，除了覆盖`rbp`和`返回地址`，还`多0x8`个字节
 
 ```c
 ssize_t vuln()
@@ -943,7 +943,7 @@ io.interactive()
 
 解释一下脚本
 
-1. 为什么是 %7$s？
+1. 为什么是 `%7$s`？
 
 ```python
 chain1 = flat([rdi,fmt,printf,ret,vuln,elf.got.puts,])
@@ -951,12 +951,12 @@ chain1 = flat([rdi,fmt,printf,ret,vuln,elf.got.puts,])
 
 `ret` 到 printf 时 rsp 指向那个 `ret`，`8(rsp)=vuln`（第 6 个变参）、`16(rsp)=puts@got`（第 7 个）。中间那个 `ret` 是为了 16 字节对齐，不然 printf 内部 movaps 直接崩
 
-泄漏后回到 vuln 收第二轮输入
+泄漏后回到 `vuln` 收第二轮输入
 
 2. 为什么read的第一个参数设置为3？
 
-open("/flag", 0) -> read(3, 0x404200, 0x100) -> write(1, 0x404200, 0x100)
-fd 是 3 因为 main 开头 close(3..9)。
+`open("/flag", 0)` -> `read(3, 0x404200, 0x100)` -> `write(1, 0x404200, 0x100)`
+`fd` 是 `3` 因为 `main` 开头 `close(3..9)`
 
 ```c
 __int64 __fastcall main(int a1, char **a2, char **a3)
@@ -975,6 +975,6 @@ __int64 __fastcall main(int a1, char **a2, char **a3)
 }
 ```
 
-因为 main 开头 close(3..9)
+因为 `main` 开头 `close(3..9)`
 
-本题也许还可以先泄漏 libc → ROP 调 mprotect(0x408000,0x1000,7) → 跳 shellcode 做 ORW，可以尝试
+本题也许还可以先泄漏 `libc → ROP` 调 `mprotect(0x408000,0x1000,7)` → 跳 `shellcode` 做 `ORW`，可以尝试
