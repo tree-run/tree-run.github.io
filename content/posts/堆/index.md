@@ -2,9 +2,9 @@
 date = '2026-11-28T21:02:30+08:00'
 draft = false
 title = '堆'
-tags = ["heap","ptmalloc2"]
+tags = ["heap","ptmalloc2","chunk"]
 categories = ["CTF"]
-summary = "一些关于堆的管理的概念"
+summary = "本文围绕 glibc 的 ptmalloc2 分配器，梳理堆管理的核心概念：chunk 结构、size 标志位、arena 与 top chunk、tcache/fastbin/smallbin/largebin/unsorted bin、malloc/free 分配释放流程、chunk 分割与合并、mmap 阈值等下属机制"
 +++
 
 ## 堆概述

@@ -4,7 +4,7 @@ draft = false
 title = 'Shellcode'
 tags = ["shellcode","汇编"]
 categories = ["CTF"]
-summary = "当遇到的ret2shellcode题型越来越难以一次性通过`shellcraft`来解决，我们需要对汇编进行更深入的学习......"
+summary = "本文记录 Shellcode 的编写与精简技巧，对比不同汇编语言的字节数，整理 execve 调用的最短写法、寄存器高低位关系"
 +++
 
 ## 清零rax/ezx

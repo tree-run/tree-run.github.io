@@ -4,7 +4,7 @@ draft = false
 title = 'OOB越界读写'
 tags = ["pwn","OOB","Canary 绕过"]
 categories = ["CTF"]
-summary = "Leave Message — OOB Read/Write 劫持返回地址"
+summary = "Leave Message — OOB Read/Write 劫持返回地址，本文记录 OOB（Out-of-Bounds，越界读写）的概念与实战。对比 OOB Write 与栈溢出：栈溢出靠“长度不够漫出去”，OOB 靠“下标不对跳出去”，不需要长输入"
 +++
 
 ## 什么是 OOB（Out-of-Bounds / 越界）
